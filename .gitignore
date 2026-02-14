@@ -1,0 +1,22 @@
+# Large directories
+sdk/
+reference/
+
+# Binaries and datasheets
+*.zip
+*.pdf
+dist/
+build/
+*.egg-info/
+*.tar.gz
+*.whl
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# IDE and OS
+.venv/
+.DS_Store
+.vscode/

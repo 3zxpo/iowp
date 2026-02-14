@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "iowp"
+version = "0.1.0"
+authors = [
+  { name="Thomas Wagner", email="iowp@ideenbuero-wagner.de" },
+]
+description = "Python library for IO-Warrior devices (Port of IOWJ)"
+readme = "README.md"
+requires-python = ">=3.7"
+dependencies = [
+    "hidapi",
+]
+license = {text = "GPL-3.0-only"}
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: GNU General Public License v3 (GPLv3)",
+    "Operating System :: OS Independent",
+]
+
+[project.urls]
+"Homepage" = "https://www.wagner-ibw.de/iowp"
+
+[project.scripts]
+iowp-factory = "iowp.factory:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["iowp*"]
