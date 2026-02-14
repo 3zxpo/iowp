@@ -11,13 +11,50 @@ The `iowp.iowkit` module is a reconstruction of the original `iowkit.dll` logic,
 
 ## Installation
 
-To install the library locally:
+The easiest way to install the library is via **PyPI**:
 
 ```bash
-pip install .
+pip install iowp
+```
+
+### For Developers (Local Installation)
+If you are working on the source code, you can install it in "editable" mode:
+
+```bash
+pip install -e .
 ```
 
 This will automatically install the required `hidapi` dependency.
+
+## Maintenance & Release Workflow
+
+For contributors and maintainers, follow this workflow for updates:
+
+### 1. Local Changes
+- Make your code changes.
+- Commit your changes locally:
+  ```bash
+  git add .
+  git commit -m "Description of your changes"
+  ```
+
+### 2. Global Backup (GitHub)
+- Push your changes to the remote repository:
+  ```bash
+  git push
+  ```
+
+### 3. PyPI Release
+To publish a new version:
+1. Increment the `version` in `pyproject.toml`.
+2. Build the new distribution:
+   ```bash
+   python3 -m build
+   ```
+3. Upload to PyPI:
+   ```bash
+   python3 -m twine upload dist/*
+   ```
 
 ## Features
 
