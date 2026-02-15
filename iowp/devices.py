@@ -34,6 +34,7 @@ class IowDevice:
             
         self._life = True
         self._is_autonomous = False
+        self._special_mode = 0
         self._smf_implementations: List[SpecialModeFunction] = []
         self._current_pin_status_queue = queue.Queue()
         self._listeners = []
@@ -114,13 +115,18 @@ class IowDevice:
 
     def add_special_mode_function_impl(self, impl: SpecialModeFunction):
         if impl not in self._smf_implementations:
+            # Set iow reference
             impl.set_iow_device(self)
-            
+
+            # Set related special mode bit
+            self._special_mode = self._special_mode | impl.get_special_mode_function_id()
+
             # Enable it
-            enable_report = impl.get_enable_report()
+            enable_report = impl.get_enable_report() 
             if enable_report:
                 self.write_report(1, enable_report)
                 
+            # Add implemenation to list
             self._smf_implementations.append(impl)
             
             # Update port special bits
@@ -128,6 +134,27 @@ class IowDevice:
             for i, mask in enumerate(bits):
                 if i < len(self.ports):
                     self.ports[i].set_special(self.ports[i].get_special() | mask)
+
+
+    def remove_special_mode_function_impl(self, impl: SpecialModeFunction):
+        if impl in self._smf_implementations:
+            # Reset related special mode bit 
+            self._special_mode = self._special_mode & ~impl.get_special_mode_function_id()
+            # Disable special mode function
+            disable_report = impl.get_disable_report()
+            if disable_report:
+                self.write_report(1, disable_report)
+            
+            # Reset special bits in bitmask
+            bits = impl.get_iow_special_bits(self._id)
+            for i, mask in enumerate(bits):
+                if i < len(self.ports):
+                    self.ports[i].set_special(self.ports[i].get_special() & ~mask)
+
+            # Delete iow reference
+            impl.set_iow_device(None)
+            # Remove implemenation from list
+            self._smf_implementations.remove(impl)
 
     def add_iow_change_listener(self, listener):
         if listener not in self._listeners:
