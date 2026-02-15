@@ -7,17 +7,17 @@ class SpecialModeFunction(ABC):
     Matches de.wagner_ibw.iow.SpecialModeFunction.
     """
     
-    SMF_LCD_ID = 1
-    SMF_RC5_ID = 2
-    SMF_I2C_ID = 4
-    SMF_CPS_ID = 8
-    SMF_SPI_ID = 16
-    SMF_SMX_ID = 32
-    SMF_LED_ID = 64
+    SMF_LCD_ID   = 1
+    SMF_RC5_ID   = 2
+    SMF_I2C_ID   = 4
+    SMF_CPS_ID   = 8
+    SMF_SPI_ID   = 16
+    SMF_SMX_ID   = 32
+    SMF_LED_ID   = 64
     SMF_SMX16_ID = 128
-    SMF_CTI_ID = 256
-    SMF_ADC_ID = 512
-    SMF_PWM_ID = 1024
+    SMF_CTI_ID   = 256
+    SMF_ADC_ID   = 512
+    SMF_PWM_ID   = 1024
 
     def __init__(self):
         self.iow = None
