@@ -48,8 +48,10 @@ class I2C(SpecialModeFunction):
             return [0x06]
         elif product_id == IowDevice.IOW56ID:
             return [0, 0xA0]
-        else: # IOW40 / IOW28
+        else: # IOW40 / IOW28 / IOW100
             return [0xC0]
+
+
 
     def write_i2c(self, addr: int, data: List[int]):
         """
