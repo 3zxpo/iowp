@@ -36,7 +36,7 @@ class IowFactory:
         # iowkit.IowKitOpenDevice() opens all and returns the FIRST handle.
         # It now internally closes old handles in iowkit.py
         first_handle = iowkit.IowKitOpenDevice()
-        print(f"DEBUG: IowKitOpenDevice returned: {first_handle}")
+        # print(f"DEBUG: IowKitOpenDevice returned: {first_handle}")
         
         # Reset internal device list
         self._devices = []
@@ -45,7 +45,7 @@ class IowFactory:
             return 0
             
         num_devs = iowkit.IowKitGetNumDevs()
-        print(f"DEBUG: IowKitGetNumDevs returned: {num_devs}")
+        # print(f"DEBUG: IowKitGetNumDevs returned: {num_devs}")
         for i in range(1, num_devs + 1):
             handle = iowkit.IowKitGetDeviceHandle(i)
             if not handle:
@@ -67,7 +67,7 @@ class IowFactory:
                 new_dev = IowDevice(handle)
             
             if new_dev:
-                print(f"DEBUG: Found {new_dev.name} (Serial={new_dev.serial})")
+                # print(f"DEBUG: Found {new_dev.name} (Serial={new_dev.serial})")
                 self._devices.append(new_dev)
                 
         return len(self._devices)
@@ -95,7 +95,19 @@ class IowFactory:
         raise ValueError("No IOW24 device found")
 
     def get_iow28_device(self, serial: Optional[str] = None) -> Iow28:
-        """Returns the first IOW28 device, or one with a matching serial."""
+        """
+        Sucht ein IOW28 Gerät in der aktuellen Instanz.
+
+        Args:
+            serial: Die Seriennummer des gesuchten Geräts. 
+                    Falls None, wird das erste gefundene Gerät zurückgegeben.
+
+        Returns:
+            Das gefundene Iow28 Objekt.
+
+        Raises:
+            ValueError: Wenn kein passendes Gerät gefunden wurde.
+        """
         for dev in self._devices:
             if isinstance(dev, Iow28):
                 if serial is None or dev.serial == serial:
@@ -117,6 +129,14 @@ class IowFactory:
                 if serial is None or dev.serial == serial:
                     return dev
         raise ValueError("No IOW56 device found")
+
+    def get_iow100_device(self, serial: Optional[str] = None) -> Iow100:
+        """Returns the first IOW100 device, or one with a matching serial."""
+        for dev in self._devices:
+            if isinstance(dev, Iow100):
+                if serial is None or dev.serial == serial:
+                    return dev
+        raise ValueError("No IOW100 device found")
 
     def __str__(self):
         """Equivalent to Java's toString() method."""
