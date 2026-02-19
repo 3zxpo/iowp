@@ -47,11 +47,11 @@ class HD44780(SpecialModeFunction):
         elif product_id == IowDevice.IOW40ID:
             return [0x3c, 0xff]
         elif product_id == IowDevice.IOW56ID:
-            return [0x00, 0x00, 0x00, 0xff, 0x1f]
+            return [0x00, 0x00, 0x00, 0xff, 0x1f]   #p3=data, p4=ctrl 
         elif product_id == IowDevice.IOW28ID or product_id == IowDevice.IOW28LID:
             return [0xf0, 0xff, 0x00, 0x00]
         elif product_id == IowDevice.IOW100ID:
-            return [0xff, 0x01]
+            return [0x00, 0x00, 0x00, 0x00, 0x0f, 0xff] #p4=ctrl, p5=data
         return []
 
 
